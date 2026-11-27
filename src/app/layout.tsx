@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins, Nunito } from "next/font/google";
 import "./globals.css";
 
+
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -18,7 +19,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dailysewa.app"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dailyseva.in"
   ),
   title: "Daily Sewa — Guided Daily Sadhana, Rituals & Seva",
   description:

@@ -1,69 +1,140 @@
-import Image from "next/image";
+import { Sparkles, Flame, BookOpen, Users } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { StoreButtons } from "@/components/StoreButtons";
+import { HeroPhoneShowcase } from "@/components/HeroPhoneShowcase";
+import { FeaturesSection } from "@/components/FeaturesSection";
+import { RitualShowcase } from "@/components/RitualShowcase";
+import { DownloadBanner } from "@/components/DownloadBanner";
+import { Footer } from "@/components/Footer";
+import { BlurText } from "@/components/reactbits/BlurText";
+import { CountUp } from "@/components/reactbits/CountUp";
 
-export default function Home() {
+// Server-side render on every request so today's date & sandhya window stay fresh.
+export const dynamic = "force-dynamic";
+
+function getServerDevotionalContext() {
+  const now = new Date();
+  const istFormatter = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+  const hourFormatter = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    hour12: false,
+  });
+
+  const todayLabel = istFormatter.format(now);
+  const hour = Number(hourFormatter.format(now));
+
+  let sandhyaWindow = "Evening Sandhya";
+  if (hour >= 4 && hour < 11) {
+    sandhyaWindow = "Pratah Sadhana";
+  } else if (hour >= 11 && hour < 16) {
+    sandhyaWindow = "Madhyahna Pause";
+  }
+
+  return { todayLabel, sandhyaWindow };
+}
+
+export default function HomePage() {
+  const { todayLabel, sandhyaWindow } = getServerDevotionalContext();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen bg-[#FFF8EC] text-[#171827]">
+      <Navbar />
+
+      <main>
+        {/* Hero Section */}
+        <section className="relative overflow-hidden border-b border-[#EFE5D3]/70">
+          {/* Subtle pastel ambient washes */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#A78BFA]/12 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-0 h-[340px] w-[480px] rounded-full bg-[#F5B99F]/18 blur-3xl"
+          />
+
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy */}
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E2D7FE] bg-[#F3EEFF] px-3.5 py-1.5 text-xs font-medium text-[#6D4CC9]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{todayLabel} &middot; {sandhyaWindow}</span>
+              </span>
+
+              <h1 className="mt-5 text-4xl font-bold leading-[1.14] tracking-tight text-[#171827] sm:text-5xl">
+                <BlurText
+                  text="Make everyday devotion calm, steady, and meaningful."
+                  delay={55}
+                />
+              </h1>
+
+              <p className="font-secondary mt-5 max-w-xl text-base leading-relaxed text-[#58566B] sm:text-lg">
+                Daily Sewa brings together 150+ guided Vedic kriyas, an
+                interactive evening diya ritual, Go Seva &amp; temple offerings,
+                and AI Pujari guidance in one serene mobile app.
+              </p>
+
+              <StoreButtons className="mt-8" />
+
+              {/* Compact Trust Metrics */}
+              <div className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-[#EFE5D3] pt-6">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xl font-bold text-[#171827] sm:text-2xl">
+                    <BookOpen className="h-4 w-4 text-[#6D4CC9]" />
+                    <CountUp to={150} suffix="+" />
+                  </div>
+                  <p className="mt-0.5 text-xs font-medium text-[#58566B]">
+                    Guided Kriyas
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5 text-xl font-bold text-[#171827] sm:text-2xl">
+                    <Users className="h-4 w-4 text-[#C96A42]" />
+                    <CountUp to={248} suffix="+" />
+                  </div>
+                  <p className="mt-0.5 text-xs font-medium text-[#58566B]">
+                    Daily Diyas Lit
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5 text-xl font-bold text-[#171827] sm:text-2xl">
+                    <Flame className="h-4 w-4 text-[#B7790A]" />
+                    <span>3 Steps</span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-medium text-[#58566B]">
+                    To Begin Daily
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Visual: Fanned 3-Screen App Showcase */}
+            <div className="relative lg:col-span-6">
+              <HeroPhoneShowcase />
+            </div>
+          </div>
+
+          {/* Anchor that marks the START of the matchstick's scroll journey */}
+          <div id="hero-anchor" aria-hidden="true" />
+        </section>
+
+        {/* Scroll-driven matchstick + Diya lighting section (client island) */}
+        {/* <DiyaScrollExperience /> */}
+
+        <FeaturesSection />
+        <RitualShowcase />
+        <DownloadBanner />
       </main>
+
+      <Footer />
     </div>
   );
 }
